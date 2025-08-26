@@ -29,7 +29,7 @@ public class Worker(
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        _botClient = new TelegramBotClient( _telegramOptions.BotToken);
+        _botClient = new TelegramBotClient(_telegramOptions.BotToken);
 
         var me = await _botClient.GetMe(stoppingToken);
         _logger.LogInformation($"Бот запущен: @{me.Username}");
@@ -42,6 +42,7 @@ public class Worker(
 
         await Task.Delay(-1, stoppingToken);
     }
+
 
     private async Task HandleUpdateAsync(
         ITelegramBotClient bot,
