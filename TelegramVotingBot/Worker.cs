@@ -43,6 +43,7 @@ public class Worker(
         await Task.Delay(-1, stoppingToken);
     }
 
+
     private async Task HandleUpdateAsync(
         ITelegramBotClient bot,
         Update update,
